@@ -202,9 +202,6 @@ function enableSnow(self) {
     @keyframes holopeek-snow-fall {
       from { transform: translate3d(var(--x), -10px, 0); }
       to { transform: translate3d(calc(var(--x) + var(--drift)), 100vh, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #holopeek-snow { display: none; }
     }`;
 }
 
