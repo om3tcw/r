@@ -1,4 +1,4 @@
-import { enableSnow, disableSnow } from "../custom_css_injection/snow-css.js";
+import { enableSnow, disableSnow } from "./snow-css.js";
 import { formatTimeZoneOptionLabel } from "../utils/timeZoneLabel.js";
 
 function chatToVideoRatio(self) {
