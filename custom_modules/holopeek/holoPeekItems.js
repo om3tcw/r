@@ -1,3 +1,4 @@
+import { enableSnow, disableSnow } from "../custom_css_injection/snow-css.js";
 import { formatTimeZoneOptionLabel } from "../utils/timeZoneLabel.js";
 
 function chatToVideoRatio(self) {
@@ -161,59 +162,6 @@ function verticalLayout(self) {
         }
         #main.flex > #videowrap > #videowrap-header { display: none !important; }
         `;
-}
-
-function enableSnow(self) {
-  if (!document.body || document.getElementById("holopeek-snow")) return;
-
-  const snow = document.createElement("div");
-  snow.id = "holopeek-snow";
-  snow.setAttribute("aria-hidden", "true");
-  const flakes = document.createDocumentFragment();
-
-  for (let i = 0; i < 40; i++) {
-    const flake = document.createElement("span");
-    const duration = 12 + Math.random() * 18;
-    flake.style.cssText = `--x:${Math.random() * 100}vw;--drift:${(Math.random() - 0.5) * 16}vw;--size:${3 + Math.random() * 4}px;--duration:${duration}s;--delay:${-Math.random() * duration}s`;
-    flakes.appendChild(flake);
-  }
-
-  snow.appendChild(flakes);
-  document.body.appendChild(snow);
-  self.cssData = `
-    #holopeek-snow {
-      position: fixed;
-      inset: 0;
-      z-index: 1031;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    #holopeek-snow > span {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: calc(var(--size) + 6px);
-      height: calc(var(--size) + 6px);
-      opacity: 1;
-      animation: holopeek-snow-fall var(--duration) var(--delay) linear infinite;
-    }
-    #holopeek-snow > span::before {
-      content: "\\2744\\FE0E";
-      display: block;
-      color: white;
-      font-family: "Segoe UI Symbol", "Apple Symbols", sans-serif;
-      font-size: calc(var(--size) + 6px);
-      line-height: 1;
-      text-align: center;
-    }
-    @keyframes holopeek-snow-fall {
-      from { transform: translate3d(var(--x), -16px, 0); }
-      to { transform: translate3d(calc(var(--x) + var(--drift)), 100vh, 0); }
-    }`;
-}
-
-function disableSnow() {
-  document.getElementById("holopeek-snow")?.remove();
 }
 
 let blackBg = makeLiveCDNLink("custom_modules/holopeek/black.png");
