@@ -19,7 +19,7 @@ function getPadoruEmoteNames() {
 }
 
 function handlePadoruKeydown(event) {
-  if (event.key !== "Enter" || event.shiftKey || event.isComposing) {
+  if (event.keyCode !== 13 && event.key !== "Enter") {
     return;
   }
 
