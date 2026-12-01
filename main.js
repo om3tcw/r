@@ -77,12 +77,13 @@ const ModulePaths = [
   { EmoteTagSearchUI: `ui_modules/emoteTagSearchUI.js` },
   { EmotelistEnhancement: `ui_modules/emotelistEnhancements.js` },
   { RandomLocalChatReply: `chat_modules/randomLocalChatReply.js` },
+  { PadoruRoll: `chat_modules/padoruRoll.js` },
 ];
 
 //candidate to move to util.js
 //change ?ver=n to automatically push changes.
 function makeLiveCDNLink(fileName) {
-  return CURRENT_CDN + "/" + fileName + "?ver=1-26-31";
+  return CURRENT_CDN + "/" + fileName + "?ver=1-26-32";
 }
 
 //candidate to move to util.js
