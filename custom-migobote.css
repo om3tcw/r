@@ -2076,6 +2076,14 @@
     background-repeat: no-repeat
 }
 
+.chat-msg-TomohiroKaihou .timestamp {
+    color: transparent;
+    background-size: 50px 15px;
+    background-image: url('https://mikobotecdn.win/eyes/TomohiroKaihoueyes.gif');
+    background-position: center;
+    background-repeat: no-repeat
+}
+
 /* End of Oshi Eyes */
 /* Start of Emote Animations */
 
