@@ -532,7 +532,8 @@
     "pippa",
     "phase",
     "depressed",
-    "smoke"
+    "smoke",
+    "phase connect"
   ],
   ":kaelasmoke:": [
     "kaela",
@@ -12112,7 +12113,8 @@
     "risu",
     "area15",
     "padoru",
-    "xmas"
+    "xmas",
+    "christmas"
   ],
   ":matsurisu:": [
     "matsuri",
@@ -16830,6 +16832,1599 @@
     "smirk",
     "heh",
     "drive",
+    "gif"
+  ],
+  ":takopuddy:": [
+    "tako",
+    "ina",
+    "myth",
+    "gif",
+    "rainbow"
+  ],
+  ":fatfuck:": [
+    "tako",
+    "ina",
+    "myth",
+    "gif",
+    "eat",
+    "food",
+    "cookie",
+    "fat"
+  ],
+  ":kiarrat:": [
+    "kiara",
+    "myth",
+    "ogey",
+    "rrat"
+  ],
+  ":kiagey:": [
+    "kiara",
+    "myth",
+    "ogey",
+    "rrat"
+  ],
+  ":suichew:": [
+    "suisei",
+    "0th generation",
+    "chew",
+    "gif"
+  ],
+  ":takochad:": [
+    "tako",
+    "ina",
+    "myth",
+    "gif",
+    "chad",
+    "gigachad"
+  ],
+  ":frogaloni:": [
+    "kiara",
+    "myth",
+    "animated",
+    "frog"
+  ],
+  ":morismolrap:": [
+    "mori",
+    "smol",
+    "rap",
+    "gif",
+    "myth",
+    "walfie"
+  ],
+  ":unity2:": [
+    "unity",
+    "myth",
+    "holoen",
+    "ame",
+    "amelia",
+    "kiara",
+    "mori",
+    "ina",
+    "gura",
+    "walfie"
+  ],
+  ":paintunity2:": [
+    "unity",
+    "myth",
+    "holoen",
+    "ame",
+    "amelia",
+    "kiara",
+    "mori",
+    "ina",
+    "gura",
+    "doodle"
+  ],
+  ":dontcare:": [
+    "mori",
+    "dont",
+    "care",
+    "dance",
+    "gif",
+    "caption",
+    "smol",
+    "walfie"
+  ],
+  ":whori:": [
+    "mori",
+    "smol",
+    "myth",
+    "walfie",
+    "whore",
+    "sex"
+  ],
+  ":daioh:": [
+    "myth",
+    "unity",
+    "gif",
+    "azumanga daioh",
+    "anime",
+    "mori",
+    "ina",
+    "kiara",
+    "gura",
+    "ame",
+    "amelia"
+  ],
+  ":msn:": [
+    "msn",
+    "retro",
+    "gif",
+    "chat related",
+    "soundpost"
+  ],
+  ":baghdad:": [
+    "bag",
+    "paperbag",
+    "indie",
+    "tea",
+    "drink"
+  ],
+  ":guradong:": [
+    "gura",
+    "myth",
+    "walfie",
+    "smol",
+    "penis",
+    "dong",
+    "pp"
+  ],
+  ":gawrowo:": [
+    "gawr",
+    "gura",
+    "blood",
+    "owo",
+    "smile",
+    "myth"
+  ],
+  ":morijig:": [
+    "mori",
+    "jig",
+    "dance",
+    "gif",
+    "myth"
+  ],
+  ":rosemicool:": [
+    "rosemi",
+    "nijisanji",
+    "cool"
+  ],
+  ":rosemiwah:": [
+    "rosemi",
+    "nijisanji",
+    "wah",
+    "sad",
+    "cry",
+    "sob"
+  ],
+  ":rosemiwave:": [
+    "rosemi",
+    "nijisanji",
+    "wave",
+    "hi",
+    "hello"
+  ],
+  ":rosemievil:": [
+    "rosemi",
+    "nijisanji",
+    "evil",
+    "smile",
+    "scheme"
+  ],
+  ":takobutt:": [
+    "tako",
+    "butt",
+    "ina",
+    "myth",
+    "gif",
+    "fakeout"
+  ],
+  ":pekobased:": [
+    "pekora",
+    "fantasy",
+    "based",
+    "drink",
+    "cheers"
+  ],
+  ":polpot:": [
+    "polka",
+    "pol",
+    "nepolabo",
+    "real life"
+  ],
+  ":zawa:": [
+    "zawazawa",
+    "kaiji",
+    "pekora",
+    "he hates it",
+    "fantasy",
+    "sob"
+  ],
+  ":suiscared:": [
+    "suisei",
+    "0th generation",
+    "scared",
+    "gif"
+  ],
+  ":diet:": [
+    "diet",
+    "moona",
+    "area15",
+    "architect",
+    "sad",
+    "brosnan"
+  ],
+  ":selenmonkey:": [
+    "selen",
+    "nijisanji",
+    "monkey",
+    "banana"
+  ],
+  ":elbuho:": [
+    "mexico",
+    "owl",
+    "mumei",
+    "promise"
+  ],
+  ":morided:": [
+    "mori",
+    "ded",
+    "dead",
+    "animated",
+    "pixel",
+    "jump king"
+  ],
+  ":pippahuh:": [
+    "pippa",
+    "phase connect",
+    "huh",
+    "stare"
+  ],
+  ":nrrat:": [
+    "nega",
+    "rrat",
+    "ogey",
+    "pekora",
+    "fantasy"
+  ],
+  ":johnniewalkerbluelabel:": [
+    "drink",
+    "gif",
+    "spin",
+    "johnnie"
+  ],
+  ":baelztwirl:": [
+    "bae",
+    "twirl",
+    "spin",
+    "gif",
+    "promise"
+  ],
+  ":susan:": [
+    "susan",
+    "youtube",
+    "evil",
+    "chat related"
+  ],
+  ":amevibe:": [
+    "ame",
+    "vibe",
+    "sway",
+    "amelia",
+    "myth",
+    "gif"
+  ],
+  ":matsurismile:": [
+    "matsuri",
+    "smile",
+    "happy",
+    "1st generation"
+  ],
+  ":bsana:": [
+    "blanket",
+    "sana",
+    "council",
+    "comfy"
+  ],
+  ":bselen:": [
+    "blanket",
+    "comfy",
+    "selen",
+    "nijisanji"
+  ],
+  ":bpomu:": [
+    "blanket",
+    "comfy",
+    "nijisanji",
+    "pomu"
+  ],
+  ":bfauna:": [
+    "blanket",
+    "comfy",
+    "fauna",
+    "promise"
+  ],
+  ":baepog:": [
+    "bae",
+    "promise",
+    "pog"
+  ],
+  ":baehuh:": [
+    "bae",
+    "promise",
+    "huh",
+    "?"
+  ],
+  ":morinani:": [
+    "mori",
+    "what",
+    "nani",
+    "huh",
+    "myth"
+  ],
+  ":baelzgey:": [
+    "bae",
+    "ogey",
+    "soundpost",
+    "rrat",
+    "promise"
+  ],
+  ":amefingerguns:": [
+    "ame",
+    "amelia",
+    "finger guns",
+    "guns",
+    "wink",
+    "myth"
+  ],
+  ":guramarch:": [
+    "myth",
+    "walfie",
+    "gif",
+    "march",
+    "gura"
+  ],
+  ":kiaramarch:": [
+    "myth",
+    "walfie",
+    "gif",
+    "march",
+    "kiara"
+  ],
+  ":inamarch:": [
+    "myth",
+    "walfie",
+    "gif",
+    "march",
+    "ina"
+  ],
+  ":amemarch:": [
+    "myth",
+    "walfie",
+    "gif",
+    "march",
+    "ame",
+    "amelia"
+  ],
+  ":morimarch:": [
+    "myth",
+    "walfie",
+    "gif",
+    "march",
+    "mori"
+  ],
+  ":suipunches:": [
+    "suisei",
+    "miko",
+    "0th generation",
+    "gif",
+    "punch"
+  ],
+  ":gurotate:": [
+    "myth",
+    "walfie",
+    "gif",
+    "spin",
+    "gura"
+  ],
+  ":gurotatate:": [
+    "myth",
+    "walfie",
+    "gif",
+    "spin",
+    "gura"
+  ],
+  ":polkajig:": [
+    "polka",
+    "nepolabo",
+    "jig",
+    "dance",
+    "gif",
+    "po"
+  ],
+  ":neneblink:": [
+    "nene",
+    "nepolabo",
+    "blink",
+    "gif"
+  ],
+  ":baenihihi:": [
+    "bae",
+    "heh",
+    "smile",
+    "promise"
+  ],
+  ":unitywiggly:": [
+    "unity",
+    "myth",
+    "wiggle",
+    "wiggly",
+    "gif",
+    "mori",
+    "kiara",
+    "ina",
+    "gura",
+    "ame",
+    "amelia"
+  ],
+  ":yoshi:": [
+    "yoshi"
+  ],
+  ":sanapeek:": [
+    "sana",
+    "council",
+    "peek",
+    "smile",
+    "sparkle"
+  ],
+  ":chumchad:": [
+    "gura",
+    "chum",
+    "chad",
+    "gigachad",
+    "myth"
+  ],
+  ":sanaheart:": [
+    "sana",
+    "council",
+    "heart",
+    "love"
+  ],
+  ":sanaspeen:": [
+    "sana",
+    "council",
+    "spin",
+    "speen",
+    "gif"
+  ],
+  ":sanawich:": [
+    "sana",
+    "council",
+    "sandwich",
+    "uh"
+  ],
+  ":anyalurk:": [
+    "anya",
+    "lurk",
+    "evil",
+    "holoro"
+  ],
+  ":moriugh:": [
+    "mori",
+    "ugh",
+    "disgust",
+    "myth"
+  ],
+  ":gws:": [
+    "get well soon",
+    "gws",
+    "reine",
+    "holoro"
+  ],
+  ":pomulick:": [
+    "pomu",
+    "nijisanji",
+    "lick",
+    "gif"
+  ],
+  ":polkapunish:": [
+    "nepolabo",
+    "zain",
+    "polka",
+    "punish"
+  ],
+  ":baejing:": [
+    "bae",
+    "china",
+    "promise"
+  ],
+  ":pochisad:": [
+    "pochi",
+    "sad",
+    "indie"
+  ],
+  ":amebeelove:": [
+    "ame",
+    "amelia",
+    "walfie",
+    "smol",
+    "myth",
+    "bee",
+    "love",
+    "heart"
+  ],
+  ":amepopcorn:": [
+    "ame",
+    "amelia",
+    "walfie",
+    "smol",
+    "myth",
+    "bee",
+    "popcorn",
+    "eat",
+    "gif"
+  ],
+  ":amedeceased:": [
+    "ame",
+    "amelia",
+    "walfie",
+    "smol",
+    "myth",
+    "deceased",
+    "ded",
+    "dead",
+    "slowchamp"
+  ],
+  ":amewave:": [
+    "ame",
+    "amelia",
+    "walfie",
+    "smol",
+    "myth",
+    "wave",
+    "gif"
+  ],
+  ":amebeevibe:": [
+    "ame",
+    "amelia",
+    "walfie",
+    "smol",
+    "myth",
+    "bee",
+    "vibe",
+    "sway",
+    "gif"
+  ],
+  ":pochihappy:": [
+    "pochi",
+    "happy",
+    "indie"
+  ],
+  ":koropet:": [
+    "korone",
+    "gamers",
+    "soundpost",
+    "gif",
+    "pet",
+    "pat"
+  ],
+  ":turkeypet:": [
+    "turkey",
+    "reine",
+    "pet",
+    "pat",
+    "gif",
+    "holoro"
+  ],
+  ":baedoxx:": [
+    "bae",
+    "doxx",
+    "rrat",
+    "tpose",
+    "promise"
+  ],
+  ":hinatafish:": [
+    "hinata",
+    "fish",
+    "slap",
+    "gif",
+    "indie"
+  ],
+  ":sanasleep:": [
+    "sana",
+    "council",
+    "sleep",
+    "nap"
+  ],
+  ":takocope:": [
+    "tako",
+    "cope",
+    "copium",
+    "huff",
+    "ina",
+    "myth"
+  ],
+  ":suicringe:": [
+    "suisei",
+    "0th generation",
+    "cringe"
+  ],
+  ":selencheer:": [
+    "selen",
+    "cheer",
+    "nijisanji"
+  ],
+  ":polkasleepy:": [
+    "polka",
+    "nepolabo",
+    "gif",
+    "sleepy",
+    "sleep"
+  ],
+  ":selenogey:": [
+    "selen",
+    "nijisanji",
+    "ogey",
+    "rrat"
+  ],
+  ":inaexplosion:": [
+    "ina",
+    "explosion",
+    "gif",
+    "myth"
+  ],
+  ":pog:": [
+    "pog",
+    "mori",
+    "myth"
+  ],
+  ":towalfie:": [
+    "towa",
+    "walfie",
+    "pregnant",
+    "preg",
+    "holoforce",
+    "my hearts a stereo",
+    "soundpost"
+  ],
+  ":watamelt:": [
+    "watame",
+    "holoforce",
+    "melt"
+  ],
+  ":suilook:": [
+    "suisei",
+    "0th generation",
+    "gif",
+    "look",
+    "peek"
+  ],
+  ":polkaheart:": [
+    "polka",
+    "nepolabo",
+    "heart",
+    "heart attack",
+    "gif"
+  ],
+  ":micomet:": [
+    "suisei",
+    "0th generation",
+    "gif",
+    "miko",
+    "micomet",
+    "hypno"
+  ],
+  ":hham:": [
+    "bae",
+    "hamster",
+    "rrat",
+    "promise",
+    "hamtaro"
+  ],
+  ":faunacry:": [
+    "fauna",
+    "promise",
+    "cry"
+  ],
+  ":sanapet2:": [
+    "sana",
+    "council",
+    "pet",
+    "pat",
+    "gif"
+  ],
+  ":pippasleep:": [
+    "pippa",
+    "phase connect",
+    "sleep"
+  ],
+  ":pippasmug:": [
+    "pippa",
+    "phase connect",
+    "smug"
+  ],
+  ":pippacursed:": [
+    "pippa",
+    "phase connect",
+    "cursed"
+  ],
+  ":guradoof:": [
+    "gura",
+    "dum",
+    "doof",
+    "myth"
+  ],
+  ":inanguish:": [
+    "ina",
+    "myth",
+    "anguish",
+    "cry",
+    "pain"
+  ],
+  ":takotummyhort:": [
+    "tako",
+    "ina",
+    "myth",
+    "tummy",
+    "hurt",
+    "pain"
+  ],
+  ":pomupopcorn:": [
+    "pomu",
+    "nijisanji",
+    "popcorn",
+    "gif",
+    "eat"
+  ],
+  ":deadbeatzzz:": [
+    "deadeat",
+    "mori",
+    "zzz",
+    "sleep",
+    "comfy",
+    "myth"
+  ],
+  ":suiexuquseme:": [
+    "excuse me",
+    "0th generation",
+    "suisei",
+    "esl",
+    "caption"
+  ],
+  ":sexhappy:": [
+    "sex",
+    "holo5",
+    "aloe",
+    "happy",
+    "smile"
+  ],
+  ":suilacreatura:": [
+    "suisei",
+    "0th generation",
+    "gif",
+    "wave",
+    "lacreatura",
+    "3d"
+  ],
+  ":faunaaaaaaaaaaaaaaa:": [
+    "fauna",
+    "promise",
+    "aaa",
+    "scream",
+    "soundpost"
+  ],
+  ":guraheadphones:": [
+    "gura",
+    "myth",
+    "headphone",
+    "vibe",
+    "gif"
+  ],
+  ":suirealguitar:": [
+    "suisei",
+    "gif",
+    "guitar",
+    "0th generation",
+    "1st generation",
+    "matsuri"
+  ],
+  ":sanamybeloafed:": [
+    "sana",
+    "my beloved",
+    "loaf",
+    "bread",
+    "heart",
+    "love",
+    "council",
+    "gif"
+  ],
+  ":faunawarp:": [
+    "fauna",
+    "warp",
+    "aaa",
+    "soundpost"
+  ],
+  ":sanaaaaaaa:": [
+    "sana",
+    "aaa",
+    "council"
+  ],
+  ":ksonsmirk:": [
+    "kson",
+    "indie"
+  ],
+  ":inarave:": [
+    "ina",
+    "rave",
+    "dance",
+    "walfie",
+    "gif",
+    "smol"
+  ],
+  ":deadbeatvibe:": [
+    "deadbeat",
+    "mori",
+    "myth",
+    "gif",
+    "vibe",
+    "dance"
+  ],
+  ":deadbeatdance:": [
+    "deadbeat",
+    "mori",
+    "myth",
+    "dance",
+    "gif"
+  ],
+  ":bigups:": [
+    "deadbeat",
+    "mori",
+    "myth",
+    "money",
+    "big ups",
+    "gif"
+  ],
+  ":takobonked:": [
+    "tako",
+    "bonked",
+    "retardko",
+    "ina",
+    "myth"
+  ],
+  ":afuckingdeadbeat:": [
+    "deadbeat",
+    "mori",
+    "myth",
+    "afuckingdeadbeat"
+  ],
+  ":suiringo2:": [
+    "suisei",
+    "ringo",
+    "juice",
+    "sip",
+    "0th generation"
+  ],
+  ":pleasecometohoshimachisuiseis1stsololivestellarintothegalaxysupportedbybushiroadticketsavailablenow:": [
+    "suisei",
+    "0th generation",
+    "buy",
+    "merch"
+  ],
+  ":ironmogey:": [
+    "ironmouse",
+    "indie",
+    "ogey",
+    "rrat"
+  ],
+  ":kiarave:": [
+    "kiara",
+    "rave",
+    "dance",
+    "gif",
+    "walfie",
+    "smol",
+    "myth"
+  ],
+  ":anyateef:": [
+    "anya",
+    "teef",
+    "vampire",
+    "soundpost",
+    "holoro"
+  ],
+  ":anyavampire:": [
+    "anya",
+    "teef",
+    "vampire",
+    "soundpost",
+    "holoro",
+    "sword"
+  ],
+  ":LEON:": [
+    "leon",
+    "ethan",
+    "resident evil",
+    "video games",
+    "meme"
+  ],
+  ":uohdepraved:": [
+    "uoh",
+    "depraved",
+    "mumei",
+    "promise",
+    "nightmare"
+  ],
+  ":guraz:": [
+    "gura",
+    "zzz",
+    "sleep",
+    "soundpost",
+    "myth"
+  ],
+  ":suitired:": [
+    "suisei",
+    "0th generation",
+    "tired"
+  ],
+  ":suigun2:": [
+    "suisei",
+    "0th generation",
+    "gun",
+    "shoot"
+  ],
+  ":grungus:": [
+    "gura",
+    "grungus",
+    "myth",
+    "gremlin",
+    "heh"
+  ],
+  ":henry:": [
+    "henry",
+    "ame",
+    "amelia",
+    "myth",
+    "cat"
+  ],
+  ":miomonster:": [
+    "mio",
+    "monster",
+    "gamers",
+    "outfit"
+  ],
+  ":subatired:": [
+    "subaru",
+    "suba",
+    "shuba",
+    "tired",
+    "2nd generation"
+  ],
+  ":amesqueeze:": [
+    "ame",
+    "hands",
+    "amelia",
+    "gif",
+    "myth",
+    "squeeze"
+  ],
+  ":moribooty:": [
+    "mori",
+    "booty",
+    "myth",
+    "gif",
+    "ass"
+  ],
+  ":cowboy:": [
+    "cowboy",
+    "hat",
+    "offset emote",
+    "chat related"
+  ],
+  ":faunapixel:": [
+    "fauna",
+    "pixel",
+    "cry",
+    "promise",
+    "soundpost"
+  ],
+  ":hope:": [
+    "hope",
+    "irys",
+    "promise"
+  ],
+  ":innaaaaaaaa:": [
+    "ina",
+    "myth",
+    "luna",
+    "holoforce",
+    "nnaaa"
+  ],
+  ":enginaeer:": [
+    "ina",
+    "engineer",
+    "tf2",
+    "myth"
+  ],
+  ":suipowerup:": [
+    "suisei",
+    "power",
+    "dragonball",
+    "0th generation",
+    "gif",
+    "charge"
+  ],
+  ":suipoint2:": [
+    "suisei",
+    "0th generation",
+    "gif",
+    "point",
+    "turn"
+  ],
+  ":suiexcited:": [
+    "suisei",
+    "0th generation",
+    "gif",
+    "excited"
+  ],
+  ":kiaravampire:": [
+    "kiara",
+    "vampire",
+    "myth",
+    "sip"
+  ],
+  ":inapotionseller:": [
+    "ina",
+    "myth",
+    "potion seller",
+    "soundpost"
+  ],
+  ":baeorb:": [
+    "bae",
+    "orb",
+    "promise"
+  ],
+  ":iofisad:": [
+    "iofi",
+    "sad",
+    "area 15"
+  ],
+  ":faunamelt:": [
+    "fauna",
+    "cry",
+    "melt",
+    "soundpost",
+    "promise"
+  ],
+  ":polkapeek:": [
+    "polka",
+    "nepolabo",
+    "peek"
+  ],
+  ":gurarest:": [
+    "gura",
+    "guradino",
+    "rest",
+    "sleep",
+    "walfie",
+    "smol",
+    "myth"
+  ],
+  ":inahypno:": [
+    "ina",
+    "dr. oopsie",
+    "myth",
+    "walfie",
+    "smol",
+    "glasses",
+    "hypno"
+  ],
+  ":inarave2:": [
+    "ina",
+    "dr. oopsie",
+    "myth",
+    "walfie",
+    "smol",
+    "glasses",
+    "hypno",
+    "rave",
+    "dance"
+  ],
+  ":bae3d:": [
+    "bae",
+    "3d",
+    "lacreatura",
+    "promise"
+  ],
+  ":mushroom:": [
+    "mushroom",
+    "vr chat",
+    "3d"
+  ],
+  ":unity3:": [
+    "unity",
+    "holoen",
+    "myth",
+    "promise",
+    "council",
+    "mori",
+    "kiara",
+    "ina",
+    "ame",
+    "amelia",
+    "gura",
+    "mumei",
+    "fauna",
+    "kronii",
+    "sana",
+    "bae",
+    "irys",
+    "smol",
+    "walfie",
+    "3d",
+    "vrchat",
+    "halloween"
+  ],
+  ":takoshake:": [
+    "tako",
+    "ina",
+    "shake",
+    "myth",
+    "gif",
+    "tako225"
+  ],
+  ":baesit:": [
+    "bae",
+    "sit",
+    "3d",
+    "vrchat",
+    "promise"
+  ],
+  ":guradino:": [
+    "gura",
+    "myth",
+    "walfie",
+    "dinogura",
+    "smile"
+  ],
+  ":faunalong:": [
+    "fauna",
+    "wide fauna",
+    "long",
+    "promise"
+  ],
+  ":anyabread:": [
+    "anya",
+    "bread",
+    "minecraft",
+    "soundpost",
+    "eat"
+  ],
+  ":gurashrimp:": [
+    "gura",
+    "walfie",
+    "smol",
+    "shrimp",
+    "ebi",
+    "myth"
+  ],
+  ":faunabend:": [
+    "fauna",
+    "cry",
+    "promise",
+    "soundpost",
+    "bend"
+  ],
+  ":faunamorph:": [
+    "fauna",
+    "cry",
+    "promise",
+    "soundpost",
+    "morph"
+  ],
+  ":faunaree:": [
+    "fauna",
+    "cry",
+    "promise",
+    "ree"
+  ],
+  ":faunavibrate:": [
+    "fauna",
+    "cry",
+    "promise",
+    "soundpost",
+    "vibrate"
+  ],
+  ":faunaerupt:": [
+    "fauna",
+    "cry",
+    "promise",
+    "erupt"
+  ],
+  ":faunafry:": [
+    "fauna",
+    "cry",
+    "promise",
+    "soundpost",
+    "fry"
+  ],
+  ":padorubae:": [
+    "padoru",
+    "bae",
+    "promise",
+    "christmas"
+  ],
+  ":inacool:": [
+    "ina",
+    "walfie",
+    "smol",
+    "cool",
+    "gif",
+    "glasses"
+  ],
+  ":bigfoot:": [
+    "gura",
+    "dinogura",
+    "bigfoot",
+    "bigfish",
+    "soundpost",
+    "myth"
+  ],
+  ":moriburger:": [
+    "mori",
+    "myth",
+    "burger",
+    "eat"
+  ],
+  ":padorusuisei:": [
+    "padoru",
+    "christmas",
+    "0th generation",
+    "suisei"
+  ],
+  ":padorureine:": [
+    "padoru",
+    "christmas",
+    "reine",
+    "holoro"
+  ],
+  ":faunastare:": [
+    "wide fauna",
+    "fauna",
+    "stare",
+    "doom",
+    "promise"
+  ],
+  ":boomeiwave:": [
+    "mumei",
+    "boo",
+    "ghost",
+    "wave",
+    "gif",
+    "halloween"
+  ],
+  ":faunauoh:": [
+    "fauna",
+    "promise",
+    "cry",
+    "uoh"
+  ],
+  ":faunaclimb:": [
+    "fauna",
+    "promise",
+    "climb",
+    "getting over it"
+  ],
+  ":faunafall:": [
+    "fauna",
+    "promise",
+    "getting over it",
+    "fall"
+  ],
+  ":faunarap:": [
+    "fauna",
+    "promise",
+    "rap",
+    "sing"
+  ],
+  ":padorumio:": [
+    "padoru",
+    "christmas",
+    "mio",
+    "gamers",
+    "xmas"
+  ],
+  ":padorusex:": [
+    "padoru",
+    "christmas",
+    "sex",
+    "aloe",
+    "holo5",
+    "xmas"
+  ],
+  ":mikoshock:": [
+    "miko",
+    "shock",
+    "huh",
+    "0th generation"
+  ],
+  ":pekorashock:": [
+    "pekora",
+    "shock",
+    "tails gets trolled",
+    "fantasy"
+  ],
+  ":suisway2:": [
+    "suisei",
+    "0th generation",
+    "sway",
+    "gif"
+  ],
+  ":padoruina:": [
+    "padoru",
+    "christmas",
+    "ina",
+    "myth",
+    "xmas"
+  ],
+  ":padorumori:": [
+    "padoru",
+    "christmas",
+    "mori",
+    "myth",
+    "xmas"
+  ],
+  ":fauna:": [
+    "fauna",
+    "promise",
+    "sad"
+  ],
+  ":gurapopcorn:": [
+    "gura",
+    "popcorn",
+    "eat",
+    "fat",
+    "gif"
+  ],
+  ":sanalive:": [
+    "sana",
+    "live",
+    "animated",
+    "soundpost",
+    "council"
+  ],
+  ":padoruwatson:": [
+    "padoru",
+    "christmas",
+    "ame",
+    "amelia",
+    "myth",
+    "xmas"
+  ],
+  ":padorugura:": [
+    "padoru",
+    "christmas",
+    "gura",
+    "myth",
+    "xmas"
+  ],
+  ":padorukiara:": [
+    "padoru",
+    "christmas",
+    "kiara",
+    "myth",
+    "xmas"
+  ],
+  ":lunadeceased:": [
+    "luna",
+    "deceased",
+    "ded",
+    "dead",
+    "holoforce"
+  ],
+  ":ameclap:": [
+    "ame",
+    "amelia",
+    "myth",
+    "walfie",
+    "gif",
+    "bee",
+    "clap"
+  ],
+  ":amebeedance:": [
+    "ame",
+    "amelia",
+    "bee",
+    "dance",
+    "walfie",
+    "smol",
+    "gif"
+  ],
+  ":padoruuuuuuuuuuu:": [
+    "padoru",
+    "christmas",
+    "fauna",
+    "promise",
+    "xmas"
+  ],
+  ":padorusana:": [
+    "padoru",
+    "christmas",
+    "sana",
+    "council",
+    "xmas"
+  ],
+  ":padorubagfriend:": [
+    "padoru",
+    "bag",
+    "friend",
+    "mumei",
+    "promise",
+    "christmas",
+    "xmas"
+  ],
+  ":padorucoco:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "coco",
+    "holoforce"
+  ],
+  ":padoruroboco:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "roboco",
+    "0th generation"
+  ],
+  ":padorupolka:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "nepolabo",
+    "polka"
+  ],
+  ":sanaenter:": [
+    "sana",
+    "enter",
+    "meteor",
+    "gif",
+    "council"
+  ],
+  ":anyasynth:": [
+    "anya",
+    "synthetik",
+    "video game",
+    "holoro"
+  ],
+  ":guraviking:": [
+    "gura",
+    "smol",
+    "walfie",
+    "viking",
+    "proud",
+    "myth"
+  ],
+  ":reinecry:": [
+    "reine",
+    "fauna",
+    "cry",
+    "soundpost",
+    "holoro"
+  ],
+  ":anyachug:": [
+    "anya",
+    "drink",
+    "chug",
+    "cola",
+    "holoro"
+  ],
+  ":padoruiofi:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "area15",
+    "iofi"
+  ],
+  ":padorumoona:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "moona",
+    "area15"
+  ],
+  ":padoruanya:": [
+    "anya",
+    "holoro",
+    "padoru",
+    "christmas",
+    "xmas"
+  ],
+  ":padoruollie:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "ollie",
+    "holoro"
+  ],
+  ":thegreatprotectorofallthatisholyinthisworld:": [
+    "corn",
+    "ohio",
+    "america",
+    "chat related"
+  ],
+  ":selenyay:": [
+    "selen",
+    "nijisanji",
+    "yay"
+  ],
+  ":selencool:": [
+    "selen",
+    "nijisanji",
+    "cool"
+  ],
+  ":selenleave:": [
+    "selen",
+    "nijisanji",
+    "leave"
+  ],
+  ":padorusora:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "sora",
+    "0th generation"
+  ],
+  ":padorumiko:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "miko",
+    "0th generation"
+  ],
+  ":padoruazki:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "azki",
+    "0th generation"
+  ],
+  ":padorumel:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "1st generation",
+    "mel"
+  ],
+  ":padorufubuki:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "1st generation",
+    "gamers",
+    "fubuki",
+    "friend"
+  ],
+  ":padorumatsuri:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "1st generation",
+    "matsuri"
+  ],
+  ":padoruaki:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "1st generation",
+    "aki"
+  ],
+  ":padoruhaachama:": [
+    "padoru",
+    "christmas",
+    "xmas",
+    "1st generation",
+    "haachama",
+    "haato",
     "gif"
   ]
 }
