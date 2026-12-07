@@ -141,7 +141,7 @@ function injectSoundpost($message) {
 
         const soundpost = SOUNDPOSTS[emoteTitle];
         const rareSound = RARE_SOUNDPOSTS[emoteTitle];
-        const longEmotes = [":homuhomu:", ":rratate:", "bakushin", "calliboy", ":mocohoeh:"];
+        const longEmotes = [":homuhomu:", ":rratate:", "bakushin", "calliboy", ":mocohoeh:", ":mambonanana:"];
 
         if (rareSound && !hasRolledForRare) {
             hasRolledForRare = true;
