@@ -1,3 +1,5 @@
+import { hasMutedUserLinks, muteUserLinks } from "../chat_modules/muteUserLinks.js";
+
 class MessageSocketTap {
   constructor() {
     this.chatMsgSocketTapFunctions = [];
@@ -28,6 +30,7 @@ class MessageSocketTap {
 
   changeDOMMessageElement($messageElement) {
     if (!this.isItServerMessage($messageElement)) {
+      muteUserLinks($messageElement);
       for (const func of this.chatMsgSocketTapFunctions) {
         func($messageElement);
       }
@@ -36,6 +39,10 @@ class MessageSocketTap {
 }
 
 export const MESSAGE_PROCESSOR = new MessageSocketTap();
+
+if (hasMutedUserLinks()) {
+  MESSAGE_PROCESSOR.runTapForExistingMessages(muteUserLinks);
+}
 
 socket.on("chatMsg", () => {
   let $messageElement = fetchLastChatElement();

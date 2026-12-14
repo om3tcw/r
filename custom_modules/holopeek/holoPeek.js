@@ -275,7 +275,7 @@ function buildHoloPeekFrame() {
                 const optionName = holoPeekItem.id;
                 if (holoPeekItem.checkbox.prop('checked')) {
                     let value = 1;
-                    if (holoPeekItem.value) {
+                    if (holoPeekItem.value != null) {
                         value = holoPeekItem.value
                     }
                     localStorage.setItem(optionName, value)
@@ -325,6 +325,7 @@ export function createHoloPeekItem({optionName,
                             type = null,
                             defaultValue = null,
                             options = null,
+                            placeholder = null,
                             alwaysEnabled = false,
                             hideCheckbox = false,
                             cleanupFunc = null,
@@ -364,6 +365,14 @@ export function createHoloPeekItem({optionName,
     }
 
     holoPeekItem.inputElement   = $holoPeekInputElement;
+    if ($holoPeekInputElement) {
+        if (placeholder != null) {
+            $holoPeekInputElement.attr('placeholder', placeholder);
+        }
+        if (holoPeekItem.hideCheckbox) {
+            holoPeekItem.label.attr('for', $holoPeekInputElement.attr('id'));
+        }
+    }
 
     return holoPeekItem;
 }
@@ -476,7 +485,16 @@ function createTextAreaElement(holoPeekItem) {
         id: `${holoPeekItem.id}_textarea`,
         val: holoPeekItem.value,
         on: {
+            keydown: (event) => {
+                if (holoPeekItem.alwaysEnabled) event.stopPropagation();
+            },
             input: (event) => {
+                if (holoPeekItem.alwaysEnabled) {
+                    holoPeekItem.value = event.target.value;
+                    localStorage.setItem(holoPeekItem.id, holoPeekItem.value);
+                    if (holoPeekItem.optionFunc) holoPeekItem.optionFunc(holoPeekItem);
+                    return;
+                }
                 holoPeekItem.checkbox.prop('checked', false);
                 holoPeekItem.checkbox.triggerHandler('click');
                 holoPeekItem.value = event.target.value;

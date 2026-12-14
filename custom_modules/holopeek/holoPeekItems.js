@@ -1,5 +1,6 @@
 import { enableSnow, disableSnow } from "./snow-css.js";
 import { formatTimeZoneOptionLabel } from "../utils/timeZoneLabel.js";
+import { setMutedUserLinks } from "../chat_modules/muteUserLinks.js";
 
 function chatToVideoRatio(self) {
   self.cssData = `#videowrap { width: ${100 - self.value}%}
@@ -252,6 +253,16 @@ function disableHoloPeekOption(optionId) {
 }
 
 export const holoPeekObjects = [
+  {
+    optionName: "muteUserLinks",
+    optionDescription: "Mute User Links",
+    group: "Chat",
+    type: "textarea",
+    alwaysEnabled: true,
+    defaultValue: "",
+    placeholder: "One username per line. First line: unclickable (optional)",
+    optionFunc: (self) => setMutedUserLinks(self.value),
+  },
   {
     optionName: MOTD_TIME_ZONE_PREFERENCE_ID,
     optionDescription: "MOTD Timezone",
