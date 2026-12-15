@@ -1,6 +1,41 @@
 import { enableSnow, disableSnow } from "./snow-css.js";
 import { formatTimeZoneOptionLabel } from "../utils/timeZoneLabel.js";
-import { setMutedUserLinks } from "../chat_modules/muteUserLinks.js";
+
+let muteUserLinksValue = "";
+let muteUserLinksLoading = false;
+let applyLoadedMuteUserLinks = null;
+
+async function applyMuteUserLinks(self) {
+  muteUserLinksValue = String(self.value ?? "");
+
+  if (applyLoadedMuteUserLinks) {
+    applyLoadedMuteUserLinks(muteUserLinksValue);
+    return;
+  }
+
+  if (muteUserLinksLoading || !muteUserLinksValue.trim()) return;
+
+  const lines = muteUserLinksValue.split(/\r?\n/);
+  if (lines[0].trim().toLowerCase() === "unclickable") lines.shift();
+  if (!lines.some((line) => line.trim())) return;
+
+  muteUserLinksLoading = true;
+
+  try {
+    const [module, { MESSAGE_PROCESSOR }] = await Promise.all([
+      import(makeLiveCDNLink(`${MODULES_FOLDER}chat_modules/muteUserLinks.js`)),
+      import(makeLiveCDNLink(`${MODULES_FOLDER}module_orchestration/chatMessageProcessor.js`)),
+    ]);
+
+    applyLoadedMuteUserLinks = (value) => module.setMutedUserLinks(value, MESSAGE_PROCESSOR);
+    applyLoadedMuteUserLinks(muteUserLinksValue);
+  } catch (error) {
+    applyLoadedMuteUserLinks = null;
+    console.error("[Mute User Links] Failed to initialize:", error);
+  } finally {
+    muteUserLinksLoading = false;
+  }
+}
 
 function chatToVideoRatio(self) {
   self.cssData = `#videowrap { width: ${100 - self.value}%}
@@ -261,7 +296,7 @@ export const holoPeekObjects = [
     alwaysEnabled: true,
     defaultValue: "",
     placeholder: "One username per line. First line: unclickable (optional)",
-    optionFunc: (self) => setMutedUserLinks(self.value),
+    optionFunc: applyMuteUserLinks,
   },
   {
     optionName: MOTD_TIME_ZONE_PREFERENCE_ID,
