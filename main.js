@@ -83,7 +83,7 @@ const ModulePaths = [
 //candidate to move to util.js
 //change ?ver=n to automatically push changes.
 function makeLiveCDNLink(fileName) {
-  return CURRENT_CDN + "/" + fileName + "?ver=1-26-36";
+  return CURRENT_CDN + "/" + fileName + "?ver=1-26-37";
 }
 
 //candidate to move to util.js

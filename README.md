@@ -53,7 +53,7 @@ The below CSS will give you this
   After updating JS go into "main.js" and update this function, incrementing the number by 1 will avoid any issues with stale cache files. Increase this by one: "?ver=X-XX-XX;" full function below <br>
   
   "function makeLiveCDNLink(fileName) { <br> 
-  return CURRENT_CDN + "/" + fileName + "?ver=1-13-29"; <br> 
+  return CURRENT_CDN + "/" + fileName + "?ver=X-XX-XX"; <br> 
   }" <br> 
 
 ## Commands

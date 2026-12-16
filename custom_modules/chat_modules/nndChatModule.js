@@ -197,6 +197,12 @@
     processQueue();
   }
 
+  function isHiddenByCytube(d) {
+    if (IGNORED.includes(d.username)) return true;
+    if (d.meta && d.meta.shadow && !USEROPTS.show_shadowchat) return true;
+    return d.time < LASTCHAT.time;
+  }
+
   function enable() {
     if (listener) return;
     init();
@@ -205,6 +211,7 @@
     listener = (d) => {
       if (d.msg.startsWith("/me ") || d.username === "[server]") return;
       if (d.meta && d.meta.addClass === "spoiler") return;
+      if (isHiddenByCytube(d)) return;
       createMessage(d.msg);
     };
     socket.on("chatMsg", listener);

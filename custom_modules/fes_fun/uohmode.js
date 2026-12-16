@@ -584,12 +584,8 @@ function postUohStatusSystemMessage(message) {
   });
 }
 
-function postUohToggleSystemMessage(isEnabled, actorUsername) {
-  const safeActor = String(actorUsername || "").trim();
-  const actorSuffix = safeActor ? ` by "${safeActor}"` : "";
-  postUohStatusSystemMessage(
-    `Nonce alert`,
-  );
+function postUohToggleSystemMessage(isEnabled) {
+  postUohStatusSystemMessage(isEnabled ? "Nonce alert" : "Nonce removed");
 }
 
 function isCommandAllowedForAuthor(authorUsername) {
@@ -678,7 +674,6 @@ function rescanExistingMessagesFor() {
 function setModeEnabled(nextEnabled, options = {}) {
   const desiredEnabled = Boolean(nextEnabled);
   const announce = Boolean(options.announce);
-  const actorUsername = String(options.actorUsername || "").trim();
   const rescanExisting = Boolean(options.rescanExisting);
   if (desiredEnabled === isUohModeEnabled) {
     return isUohModeEnabled;
@@ -690,7 +685,7 @@ function setModeEnabled(nextEnabled, options = {}) {
       rescanExistingMessagesFor();
     }
     if (announce) {
-      postUohToggleSystemMessage(true, actorUsername);
+      postUohToggleSystemMessage(true);
     }
     return isUohModeEnabled;
   }
@@ -698,7 +693,7 @@ function setModeEnabled(nextEnabled, options = {}) {
   restoreModifiedUohDom();
   clearRuntimeState();
   if (announce) {
-    postUohToggleSystemMessage(false, actorUsername);
+    postUohToggleSystemMessage(false);
   }
   return isUohModeEnabled;
 }
@@ -734,7 +729,6 @@ function handleModeMessage($messageElement) {
       $row.remove();
       setModeEnabled(shouldEnable, {
         announce: true,
-        actorUsername: messageAuthor,
         rescanExisting: shouldEnable,
       });
     }
