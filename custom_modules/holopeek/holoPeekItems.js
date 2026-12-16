@@ -1,5 +1,8 @@
-import { enableSnow, disableSnow } from "./snow-css.js";
-import { formatTimeZoneOptionLabel } from "../utils/timeZoneLabel.js";
+const [{ enableSnow, disableSnow }, { formatTimeZoneOptionLabel }] =
+  await Promise.all([
+    import(makeLiveCDNLink(`${MODULES_FOLDER}holopeek/snow-css.js`)),
+    import(makeLiveCDNLink(`${MODULES_FOLDER}utils/timeZoneLabel.js`)),
+  ]);
 
 let muteUserLinksValue = "";
 let muteUserLinksLoading = false;
@@ -24,10 +27,15 @@ async function applyMuteUserLinks(self) {
   try {
     const [module, { MESSAGE_PROCESSOR }] = await Promise.all([
       import(makeLiveCDNLink(`${MODULES_FOLDER}chat_modules/muteUserLinks.js`)),
-      import(makeLiveCDNLink(`${MODULES_FOLDER}module_orchestration/chatMessageProcessor.js`)),
+      import(
+        makeLiveCDNLink(
+          `${MODULES_FOLDER}module_orchestration/chatMessageProcessor.js`,
+        )
+      ),
     ]);
 
-    applyLoadedMuteUserLinks = (value) => module.setMutedUserLinks(value, MESSAGE_PROCESSOR);
+    applyLoadedMuteUserLinks = (value) =>
+      module.setMutedUserLinks(value, MESSAGE_PROCESSOR);
     applyLoadedMuteUserLinks(muteUserLinksValue);
   } catch (error) {
     applyLoadedMuteUserLinks = null;

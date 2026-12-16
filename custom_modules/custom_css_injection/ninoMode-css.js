@@ -14,20 +14,45 @@
     }
 
     #ninomode-panel .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       border: 0;
       color: white;
       padding: 6px 10px;
       background: rgba(0, 0, 0, 0.62);
     }
 
+    #ninomode-title {
+      flex: 1;
+    }
+
     #ninomode-status.label {
-      margin-top: 1px;
       font-size: 11px;
+    }
+
+    #ninomode-collapse {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      border-radius: 3px;
+      color: white;
+      line-height: 20px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    #ninomode-collapse:hover {
+      background: rgba(255, 255, 255, 0.28);
     }
 
     #ninomode-panel .panel-body {
       padding: 0;
       background: rgba(0, 0, 0, 0.16);
+    }
+
+    #ninomode-panel [hidden] {
+      display: none !important;
     }
 
     #ninomode-empty-state {
@@ -37,11 +62,19 @@
     }
 
     #ninomode-buffer {
-      max-height: 84px;
+      max-height: 160px;
       overflow-y: auto;
       overflow-x: hidden;
       padding: 2px 0;
       background: rgba(0, 0, 0, 0.12);
+    }
+
+    #ninomode-buffer img,
+    #ninomode-buffer video {
+      width: auto !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: 64px !important;
     }
 
     #ninomode-buffer > div {
