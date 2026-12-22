@@ -12,7 +12,8 @@ const UOH_MODE_REPLACEMENTS = [];
 
 const UOH_USER_WORD_REPLACEMENTS = [...UOH_MODE_REPLACEMENTS];
 
-const UOH_USERNAME_PREFIX_IMAGE_URL = "https://mikobotecdn.win/other/offenderpin.png"; //Why have I defined this twice here and in the css?
+const UOH_USERNAME_PREFIX_IMAGE_URL =
+  "https://mikobotecdn.win/other/offenderpin.png"; //Why have I defined this twice here and in the css?
 const UOH_OSHI_EYES_IMAGE_URL = "https://mikobotecdn.win/other/epperseyes.png";
 const UOH_USERNAME_PREFIX_IMAGE_WIDTH_PX = 20;
 const UOH_USERNAME_PREFIX_IMAGE_HEIGHT_PX = 20;
@@ -42,21 +43,27 @@ const {
   setMessageRowsClassByUsername,
 } = ChatModuleUtils;
 
-const UOH_TRIGGER_LOOKUP_KEYS_NORMALIZED = (
-  Array.isArray(UOH_TRIGGER_LOOKUP_KEYS)
-    ? UOH_TRIGGER_LOOKUP_KEYS
-    : [UOH_TRIGGER_LOOKUP_KEYS]
-)
-  .map((lookupKey) =>
-    String(lookupKey || "")
-      .trim()
-      .toLowerCase(),
+// The bot's state can replace the triggers: they are edited in its dashboard.
+let UOH_TRIGGER_LOOKUP_KEYS_NORMALIZED = [];
+let UOH_TRIGGER_LOOKUP_KEYS_COMPACT = [];
+
+function setUohTriggers(triggers) {
+  UOH_TRIGGER_LOOKUP_KEYS_NORMALIZED = (
+    Array.isArray(triggers) ? triggers : [triggers]
   )
-  .filter(Boolean)
-  .filter((lookupKey, index, values) => values.indexOf(lookupKey) === index);
-const UOH_TRIGGER_LOOKUP_KEYS_COMPACT = UOH_TRIGGER_LOOKUP_KEYS_NORMALIZED.map(
-  (lookupKey) => lookupKey.replace(/[^a-z0-9]/g, ""),
-).filter(Boolean);
+    .map((lookupKey) =>
+      String(lookupKey || "")
+        .trim()
+        .toLowerCase(),
+    )
+    .filter(Boolean)
+    .filter((lookupKey, index, values) => values.indexOf(lookupKey) === index);
+  UOH_TRIGGER_LOOKUP_KEYS_COMPACT = UOH_TRIGGER_LOOKUP_KEYS_NORMALIZED.map(
+    (lookupKey) => lookupKey.replace(/[^a-z0-9]/g, ""),
+  ).filter(Boolean);
+}
+
+setUohTriggers(UOH_TRIGGER_LOOKUP_KEYS);
 const UOH_COMMAND_ALLOWED_USER_SET = new Set(
   UOH_COMMAND_ALLOWED_USERS.map(normalizeUsername).filter(Boolean),
 );
@@ -74,6 +81,7 @@ const modifiedUohEmoteElements = new Set();
 let isUohModuleEnabled = true;
 let isUohModeEnabled = false;
 let isUohMessageHandlerAttached = false;
+let hasHandledUohCommand = false;
 
 function applyUohModeCssVariables() {
   const rootElement = document.documentElement;
@@ -503,6 +511,51 @@ function activateUohForUser(username) {
   return true;
 }
 
+function deactivateUohForUser(userKey) {
+  const existingState = activatedUohUsersByKey.get(userKey);
+  if (!existingState) {
+    return;
+  }
+  activatedUohUsersByKey.delete(userKey);
+  syncUohVisualStateForUser(existingState.displayName, false);
+}
+
+// The bot keeps the list of who is uoh'd, so people who join later see the same marks.
+// Names it drops (removed in its dashboard) are unmarked here too.
+let lastStateUohEnabled = null;
+let lastStateUohUserKeys = new Set();
+
+function applyUohState(state) {
+  const uoh = state && state.uoh;
+  if (!uoh) {
+    return;
+  }
+  if (Array.isArray(uoh.triggers) && uoh.triggers.length) {
+    setUohTriggers(uoh.triggers);
+  }
+  const enabled = Boolean(uoh.enabled);
+  // Only follow a change, so a command seen in chat isn't undone by an older answer.
+  const isFirst = lastStateUohEnabled === null;
+  if (isUohModuleEnabled && (isFirst ? enabled && !hasHandledUohCommand : enabled !== lastStateUohEnabled)) {
+    setModeEnabled(enabled, { rescanExisting: enabled });
+  }
+  lastStateUohEnabled = enabled;
+  if (!isUohModeEnabled) {
+    lastStateUohUserKeys = new Set();
+    return;
+  }
+
+  const names = Array.isArray(uoh.users) ? uoh.users : [];
+  const userKeys = new Set(names.map(normalizeUsername).filter(Boolean));
+  names.forEach((name) => activateUohForUser(name));
+  lastStateUohUserKeys.forEach((userKey) => {
+    if (!userKeys.has(userKey)) {
+      deactivateUohForUser(userKey);
+    }
+  });
+  lastStateUohUserKeys = userKeys;
+}
+
 function shouldActivateUohFromMessageText(messageText) {
   const normalizedMessageText = normalizeComparableText(messageText);
   if (!normalizedMessageText) {
@@ -647,10 +700,10 @@ function processBacklogMessage($messageElement) {
     return;
   }
 
-  const messageRootElement = getMessageContentRootElement(
-    $messageElement,
-    { $row, messageBufferSelector: MESSAGE_BUFFER_SELECTOR },
-  );
+  const messageRootElement = getMessageContentRootElement($messageElement, {
+    $row,
+    messageBufferSelector: MESSAGE_BUFFER_SELECTOR,
+  });
   if (!messageRootElement) {
     return;
   }
@@ -713,10 +766,10 @@ function handleModeMessage($messageElement) {
   }
 
   const messageAuthor = getMessageAuthor($row);
-  const messageRootElement = getMessageContentRootElement(
-    $messageElement,
-    { $row, messageBufferSelector: MESSAGE_BUFFER_SELECTOR },
-  );
+  const messageRootElement = getMessageContentRootElement($messageElement, {
+    $row,
+    messageBufferSelector: MESSAGE_BUFFER_SELECTOR,
+  });
   if (!messageRootElement) {
     return;
   }
@@ -726,6 +779,7 @@ function handleModeMessage($messageElement) {
   if (parsedCommand) {
     if (isCommandAllowedForAuthor(messageAuthor)) {
       const shouldEnable = parsedCommand.action === "on";
+      hasHandledUohCommand = true;
       $row.remove();
       setModeEnabled(shouldEnable, {
         announce: true,
@@ -800,6 +854,8 @@ async function initializeMode() {
 
   fesFun.registerLiveMessageHandler(handleModeMessage);
   isUohMessageHandlerAttached = true;
+
+  window.CHANNEL_STATE?.watchState(applyUohState);
 }
 
 (async () => {
