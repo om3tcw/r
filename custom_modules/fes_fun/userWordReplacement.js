@@ -1,425 +1,172 @@
-// Username-scoped and global chat word replacement module.
-// List of usernames to target
-const TARGET_USERNAMES = [];
-
-// Anything here will only be replaced if the sender is included in TARGET_USERNAMES.
-// Emotes can be matched by their exact title (e.g. ":uoh:").
-// For emote-only image swaps, use toImage: { from: ":uoh:", toImage: "https://..." }.
-const TARGET_USER_WORD_REPLACEMENTS = [
-    { from: "Fuck", to: "Fork" },
-    { from: "Fucking", to: "Forking" },
-    { from: "Ass", to: "Ash" },
-    { from: "Asshole", to: "Ashhole" },
-    { from: "Shit", to: "Shoot" },
-    { from: "Slop", to: "Kino" }
-    
-];
-
-// Anything here will be replaced globally regardless of username.
-// Emotes can be matched by their exact title (e.g. ":uoh:").
-// For emote-only image swaps, use toImage: { from: ":uoh:", toImage: "https://..." }.
-const GLOBAL_WORD_REPLACEMENTS = [
-
-];
-
-const MESSAGE_BUFFER_SELECTOR = "#messagebuffer";
+const ChatModuleUtils = window.CHAT_MODULE_UTILS;
 const fesFun = window.fesFun;
 
+if (!ChatModuleUtils) {
+  throw new Error("[UserWordReplacement] CHAT_MODULE_UTILS is not available");
+}
 if (!fesFun) {
-    throw new Error("[UserWordReplacement] fesFun controller is not available");
+  throw new Error("[UserWordReplacement] fesFun controller is not available");
 }
 
-// Shared utility helpers.
-function normalizeUsername(username) {
-    return String(username || "").trim().toLowerCase();
+const SPACED_WORD_CHARACTER =
+  "[\\p{sc=Latin}\\p{sc=Cyrillic}\\p{sc=Greek}\\p{N}_]";
+
+let everyoneSwaps = null;
+let chosenUserSwaps = null;
+let chosenUsernames = new Set();
+let loadedWords = "";
+
+function createSwaps(entries) {
+  const entriesByWord = new Map();
+  for (const { from, to } of entries) {
+    const key = from.toLowerCase();
+    if (!entriesByWord.has(key)) {
+      entriesByWord.set(key, { from, to });
+    }
+  }
+  if (!entriesByWord.size) {
+    return null;
+  }
+
+  const startsSpaced = new RegExp(`^${SPACED_WORD_CHARACTER}`, "u");
+  const endsSpaced = new RegExp(`${SPACED_WORD_CHARACTER}$`, "u");
+  const pattern = Array.from(entriesByWord.values())
+    .sort((a, b) => b.from.length - a.from.length)
+    .map(
+      ({ from }) =>
+        (startsSpaced.test(from) ? `(?<!${SPACED_WORD_CHARACTER})` : "") +
+        ChatModuleUtils.escapeRegExp(from) +
+        (endsSpaced.test(from) ? `(?!${SPACED_WORD_CHARACTER})` : ""),
+    )
+    .join("|");
+  return { entriesByWord, regex: new RegExp(pattern, "giu") };
 }
 
-function escapeRegExp(text) {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function getSwap(swaps, text) {
+  const entry = swaps.entriesByWord.get(text.toLowerCase());
+  return entry ? entry.to : null;
 }
 
-function escapeHtmlForLookup(value) {
-    return String(value || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+function getChannelEmote(name) {
+  const emoteMap = (window.CHANNEL && CHANNEL.emoteMap) || {};
+  const escapedName = name
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+  const key = [name, escapedName].find((candidate) =>
+    Object.hasOwn(emoteMap, candidate),
+  );
+  return key ? emoteMap[key] : null;
 }
 
-function getChannelEmoteByName(emoteName) {
-    const normalizedEmoteName = String(emoteName || "").trim();
-    if (!normalizedEmoteName || !window.CHANNEL) {
-        return null;
-    }
+function createReplacementNode(to, originalText) {
+  const emote = getChannelEmote(to);
+  const isImageLink = /^https:\/\/\S+$/i.test(to);
+  if (!emote && !isImageLink) {
+    return document.createTextNode(to);
+  }
 
-    if (CHANNEL.emoteMap) {
-        if (CHANNEL.emoteMap[normalizedEmoteName]) {
-            return CHANNEL.emoteMap[normalizedEmoteName];
-        }
-
-        const escapedLookupName = escapeHtmlForLookup(normalizedEmoteName);
-        if (CHANNEL.emoteMap[escapedLookupName]) {
-            return CHANNEL.emoteMap[escapedLookupName];
-        }
-    }
-
-    if (!Array.isArray(CHANNEL.emotes)) {
-        return null;
-    }
-
-    const lowercaseLookupName = normalizedEmoteName.toLowerCase();
-    return CHANNEL.emotes.find((emote) => {
-        const emoteNameFromList = String(emote && emote.name != null ? emote.name : "").trim().toLowerCase();
-        return emoteNameFromList === lowercaseLookupName;
-    }) || null;
+  const title = emote ? to : originalText;
+  if (window.USEROPTS && USEROPTS.no_emotes) {
+    return document.createTextNode(title);
+  }
+  const image = document.createElement("img");
+  image.className = "channel-emote";
+  image.src = emote ? emote.image : to;
+  image.title = title;
+  image.alt = title;
+  return image;
 }
 
-function replaceSingleEmoteNode(emoteNode, replacementEntry) {
-    if (!emoteNode || !replacementEntry) {
-        return;
+function getTextNodes(rootElement) {
+  const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    if (!walker.currentNode.parentElement.closest("script, style")) {
+      textNodes.push(walker.currentNode);
     }
-
-    const replacementText = replacementEntry.toText;
-    const replacementImage = String(replacementEntry.toImage || "").trim();
-
-    if (replacementImage) {
-        const replacementNode = emoteNode.cloneNode(true);
-        replacementNode.setAttribute("src", replacementImage);
-
-        const currentTitle = String(emoteNode.getAttribute("title") || "").trim();
-        const replacementTitle = replacementText != null
-            ? String(replacementText)
-            : currentTitle;
-
-        if (replacementTitle) {
-            replacementNode.setAttribute("title", replacementTitle);
-            replacementNode.setAttribute("alt", replacementTitle);
-        }
-
-        emoteNode.replaceWith(replacementNode);
-        return;
-    }
-
-    if (replacementText == null) {
-        return;
-    }
-
-    const replacementEmote = getChannelEmoteByName(replacementText);
-
-    if (!replacementEmote || !replacementEmote.image) {
-        emoteNode.replaceWith(document.createTextNode(String(replacementText)));
-        return;
-    }
-
-    const replacementNode = emoteNode.cloneNode(true);
-    replacementNode.setAttribute("title", replacementEmote.name);
-    replacementNode.setAttribute("alt", replacementEmote.name);
-    replacementNode.setAttribute("src", replacementEmote.image);
-    emoteNode.replaceWith(replacementNode);
+  }
+  return textNodes;
 }
 
-function getMessageClassName($row) {
-    if (!$row || !$row.length) {
-        return "";
+function swapText(textNode, swaps) {
+  const text = textNode.nodeValue;
+  const nodes = [];
+  let position = 0;
+  for (const match of text.matchAll(swaps.regex)) {
+    const to = getSwap(swaps, match[0]);
+    if (to == null) {
+      continue;
     }
-
-    return ($row.attr("class") || "")
-        .split(/\s+/)
-        .find((cls) => cls.startsWith("chat-msg-") && cls !== "chat-msg-$server$") || "";
-}
-
-function getMessageAuthorFromClassName($row) {
-    const messageClass = getMessageClassName($row);
-    if (!messageClass) {
-        return "";
-    }
-
-    return messageClass.slice("chat-msg-".length).trim();
-}
-
-function getMessageRow($messageElement) {
-    if (!$messageElement || !$messageElement.length) {
-        return null;
-    }
-    const $row = $messageElement.closest(`${MESSAGE_BUFFER_SELECTOR} > div`);
-    return $row.length ? $row : null;
-}
-
-function getMessageAuthor($row) {
-    if (!$row || !$row.length) {
-        return "";
-    }
-
-    const classDerivedAuthor = getMessageAuthorFromClassName($row);
-    if (classDerivedAuthor) {
-        return classDerivedAuthor;
-    }
-
-    const usernameText = $row.find("strong.username").first().text();
-    if (usernameText) {
-        return usernameText.replace(/:\s*$/, "").trim();
-    }
-
-    return "";
-}
-
-function isServerMessageRow($row) {
-    if (!$row || !$row.length) {
-        return false;
-    }
-
-    return ($row.attr("class") || "")
-        .split(/\s+/)
-        .some((cls) => cls === "chat-msg-$server$");
-}
-
-function getMessageContentRootElement($messageElement, $row = null) {
-    if (!$messageElement || !$messageElement.length) {
-        return null;
-    }
-
-    const $messageRow = $row || getMessageRow($messageElement);
-    if ($messageRow && $messageRow.length) {
-        const $messageContentSpan = $messageRow.children("span").last();
-        if ($messageContentSpan.length) {
-            return $messageContentSpan[0];
-        }
-    }
-
-    return $messageElement[0];
-}
-
-function getEmoteNodesFromRoot(rootElement) {
-    if (!rootElement) {
-        return [];
-    }
-
-    const emoteNodes = [];
-    if (rootElement.matches && rootElement.matches(".channel-emote[title]")) {
-        emoteNodes.push(rootElement);
-    }
-
-    if (typeof rootElement.querySelectorAll === "function") {
-        emoteNodes.push(...rootElement.querySelectorAll(".channel-emote[title]"));
-    }
-
-    return emoteNodes;
-}
-
-// Replacement engine.
-function getReplacementConfig(wordReplacements) {
-    const replacements = [];
-    const seenLookupKeys = new Set();
-
-    for (const entry of wordReplacements || []) {
-        if (!entry || entry.from == null) {
-            continue;
-        }
-
-        const from = String(entry.from).trim();
-        if (!from) {
-            continue;
-        }
-
-        const hasToText = Object.prototype.hasOwnProperty.call(entry, "to") && entry.to != null;
-        const toText = hasToText ? String(entry.to) : null;
-        const toImage = entry.toImage == null ? "" : String(entry.toImage).trim();
-        if (!hasToText && !toImage) {
-            continue;
-        }
-
-        const lookupKey = from.toLowerCase();
-        if (seenLookupKeys.has(lookupKey)) {
-            continue;
-        }
-        seenLookupKeys.add(lookupKey);
-
-        replacements.push({
-            from,
-            toText,
-            toImage,
-            lookupKey
-        });
-    }
-
-    replacements.sort((a, b) => b.from.length - a.from.length);
-
-    if (!replacements.length) {
-        return null;
-    }
-
-    const pattern = replacements.map((entry) => escapeRegExp(entry.from)).join("|");
-    const regex = new RegExp(`\\b(${pattern})\\b`, "gi");
-    const replacementLookup = Object.fromEntries(
-        replacements.map((entry) => [entry.lookupKey, entry])
+    nodes.push(
+      text.slice(position, match.index),
+      createReplacementNode(to, match[0]),
     );
-
-    return { regex, replacementLookup };
+    position = match.index + match[0].length;
+  }
+  if (nodes.length) {
+    textNode.replaceWith(...nodes, text.slice(position));
+  }
 }
 
-const TARGET_USER_REPLACEMENT_CONFIG = getReplacementConfig(TARGET_USER_WORD_REPLACEMENTS);
-const GLOBAL_REPLACEMENT_CONFIG = getReplacementConfig(GLOBAL_WORD_REPLACEMENTS);
-const TARGET_USERNAME_SET = new Set(
-    (Array.isArray(TARGET_USERNAMES) ? TARGET_USERNAMES : [TARGET_USERNAMES])
-        .map(normalizeUsername)
-        .filter(Boolean)
-);
-const HAS_ANY_TARGET_REPLACEMENTS =
-    TARGET_USERNAME_SET.size > 0 && TARGET_USER_REPLACEMENT_CONFIG != null;
-const HAS_ANY_GLOBAL_REPLACEMENTS = GLOBAL_REPLACEMENT_CONFIG != null;
-const SHOULD_ATTACH_WORD_REPLACEMENT =
-    HAS_ANY_TARGET_REPLACEMENTS || HAS_ANY_GLOBAL_REPLACEMENTS;
-
-function replaceTextNodes(rootElement, replacementConfig) {
-    if (!rootElement || !replacementConfig) {
-        return;
+function swapWordsInMessage(rootElement, swaps) {
+  const textNodes = getTextNodes(rootElement);
+  const emoteNodes = ChatModuleUtils.getEmoteNodesFromRoot(rootElement);
+  textNodes.forEach((textNode) => swapText(textNode, swaps));
+  emoteNodes.forEach((emoteNode) => {
+    const title = String(emoteNode.getAttribute("title") || "").trim();
+    const to = getSwap(swaps, title);
+    if (to != null) {
+      emoteNode.replaceWith(createReplacementNode(to, title));
     }
-
-    const walker = document.createTreeWalker(
-        rootElement,
-        NodeFilter.SHOW_TEXT,
-        {
-            acceptNode(node) {
-                if (!node || !node.nodeValue || !node.nodeValue.trim()) {
-                    return NodeFilter.FILTER_REJECT;
-                }
-
-                const parentElement = node.parentElement;
-                if (!parentElement) {
-                    return NodeFilter.FILTER_REJECT;
-                }
-
-                const tagName = parentElement.tagName;
-                if (tagName === "SCRIPT" || tagName === "STYLE") {
-                    return NodeFilter.FILTER_REJECT;
-                }
-
-                return NodeFilter.FILTER_ACCEPT;
-            }
-        }
-    );
-
-    const textNodes = [];
-    let currentNode = walker.nextNode();
-    while (currentNode) {
-        textNodes.push(currentNode);
-        currentNode = walker.nextNode();
-    }
-
-    for (const textNode of textNodes) {
-        const originalText = textNode.nodeValue;
-        const newText = originalText.replace(
-            replacementConfig.regex,
-            (matchedText) => {
-                const replacementEntry = replacementConfig.replacementLookup[matchedText.toLowerCase()];
-                if (!replacementEntry || replacementEntry.toText == null) {
-                    return matchedText;
-                }
-
-                return replacementEntry.toText;
-            }
-        );
-
-        if (newText !== originalText) {
-            textNode.nodeValue = newText;
-        }
-    }
+  });
 }
 
-function replaceEmoteNodes(rootElement, replacementConfig) {
-    if (!rootElement || !replacementConfig || !replacementConfig.replacementLookup) {
-        return;
-    }
+function handleMessage($messageElement) {
+  if (!everyoneSwaps && !chosenUserSwaps) {
+    return;
+  }
+  const $row = ChatModuleUtils.getMessageRow($messageElement);
+  if (!$row || ChatModuleUtils.isServerMessageRow($row)) {
+    return;
+  }
+  const rootElement = ChatModuleUtils.getMessageContentRootElement(
+    $messageElement,
+    { $row },
+  );
+  if (!rootElement || /^\s*(?:!|\/|\.\/)\w/.test(rootElement.textContent)) {
+    return;
+  }
 
-    const emoteNodes = getEmoteNodesFromRoot(rootElement);
-    for (const emoteNode of emoteNodes) {
-        const emoteTitle = String(emoteNode.getAttribute("title") || "").trim();
-        if (!emoteTitle) {
-            continue;
-        }
-
-        const replacementEntry = replacementConfig.replacementLookup[emoteTitle.toLowerCase()];
-        if (!replacementEntry) {
-            continue;
-        }
-
-        replaceSingleEmoteNode(emoteNode, replacementEntry);
-    }
+  const author = ChatModuleUtils.normalizeUsername(
+    ChatModuleUtils.getMessageAuthor($row),
+  );
+  const swaps = chosenUsernames.has(author) ? chosenUserSwaps : everyoneSwaps;
+  if (swaps) {
+    swapWordsInMessage(rootElement, swaps);
+  }
 }
 
-function applyReplacementConfigToMessageRoot(messageRootElement, replacementConfig) {
-    if (!messageRootElement || !replacementConfig) {
-        return;
-    }
-
-    replaceTextNodes(messageRootElement, replacementConfig);
-    replaceEmoteNodes(messageRootElement, replacementConfig);
+function updateWords(state) {
+  const words = state.words || { everyone: [], usernames: [], userWords: [] };
+  const nextWords = JSON.stringify(words);
+  if (nextWords === loadedWords) {
+    return;
+  }
+  everyoneSwaps = createSwaps(words.everyone);
+  chosenUserSwaps = createSwaps([...words.userWords, ...words.everyone]);
+  chosenUsernames = new Set(
+    words.usernames.map(ChatModuleUtils.normalizeUsername),
+  );
+  loadedWords = nextWords;
 }
 
-function replaceWordsForTargetUser($messageElement, $row = null, messageRootElement = null) {
-    if (!TARGET_USER_REPLACEMENT_CONFIG || !TARGET_USERNAME_SET.size) {
-        return;
-    }
-
-    const $messageRow = $row || getMessageRow($messageElement);
-    if (!$messageRow) {
-        return;
-    }
-
-    const messageAuthor = normalizeUsername(getMessageAuthor($messageRow));
-    if (!TARGET_USERNAME_SET.has(messageAuthor)) {
-        return;
-    }
-
-    const rootElement = messageRootElement || getMessageContentRootElement($messageElement, $messageRow);
-    if (!rootElement) {
-        return;
-    }
-
-    applyReplacementConfigToMessageRoot(rootElement, TARGET_USER_REPLACEMENT_CONFIG);
-}
-
-function replaceWordsForAllUsers($messageElement, messageRootElement = null) {
-    if (!GLOBAL_REPLACEMENT_CONFIG) {
-        return;
-    }
-
-    if (!$messageElement || !$messageElement.length) {
-        return;
-    }
-
-    const rootElement = messageRootElement || getMessageContentRootElement($messageElement);
-    if (!rootElement) {
-        return;
-    }
-
-    applyReplacementConfigToMessageRoot(rootElement, GLOBAL_REPLACEMENT_CONFIG);
-}
-
-function replaceWords($messageElement) {
-    if (!$messageElement || !$messageElement.length) {
-        return;
-    }
-
-    const $row = getMessageRow($messageElement);
-    if (!$row || isServerMessageRow($row)) {
-        return;
-    }
-
-    const messageRootElement = getMessageContentRootElement($messageElement, $row);
-    if (!messageRootElement) {
-        return;
-    }
-
-    replaceWordsForTargetUser($messageElement, $row, messageRootElement);
-    replaceWordsForAllUsers($messageElement, messageRootElement);
-}
-
-(async () => {
-    if (!SHOULD_ATTACH_WORD_REPLACEMENT) {
-        return;
-    }
-
-    await window.waitForFunc("MESSAGE_PROCESSOR");
-    fesFun.registerLiveMessageHandler(replaceWords);
+(async function startUserWordReplacement() {
+  if (!window.CHANNEL_STATE) {
+    return;
+  }
+  await window.waitForFunc("MESSAGE_PROCESSOR");
+  fesFun.registerLiveMessageHandler(handleMessage);
+  window.CHANNEL_STATE.watchState(updateWords);
 })();

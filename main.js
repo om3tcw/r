@@ -24,6 +24,7 @@ const MODULES_FOLDER = "custom_modules/";
 const MODULE_LOADER = `${MODULES_FOLDER}module_orchestration/ModuleLoader.js`;
 const CHAT_MODULE_UTILS = `${MODULES_FOLDER}utils/chatCommandUtils.js`;
 const CLIENT_ENVIRONMENT_UTILS = `${MODULES_FOLDER}utils/clientEnvironmentUtils.js`;
+const CHANNEL_STATE_UTILS = `${MODULES_FOLDER}utils/channelState.js`;
 const FES_FUN_CONTROLLER = `${MODULES_FOLDER}fes_fun/fesFunController.js`;
 
 function applyFesFunMobileGate(moduleConfig, isMobileClient) {
@@ -83,7 +84,7 @@ const ModulePaths = [
 //candidate to move to util.js
 //change ?ver=n to automatically push changes.
 function makeLiveCDNLink(fileName) {
-  return CURRENT_CDN + "/" + fileName + "?ver=1-26-37";
+  return CURRENT_CDN + "/" + fileName + "?ver=1-26-38";
 }
 
 //candidate to move to util.js
@@ -113,6 +114,12 @@ const FesFunControllerPromise = (async () => {
   return importedModule;
 })();
 
+const ChannelStatePromise = import(makeLiveCDNLink(CHANNEL_STATE_UTILS)).catch(
+  (error) => {
+    console.error("[ChannelState] Could not be loaded:", error);
+  },
+);
+
 let resolveAllModulesReady;
 window.allModulesReady = new Promise((resolve, reject) => {
   resolveAllModulesReady = resolve;
@@ -123,6 +130,7 @@ window.allModulesReady = new Promise((resolve, reject) => {
   const { shouldTreatAsMobileClient } = await ClientEnvironmentUtilsPromise;
   await FesFunControllerPromise;
   const ModuleLoaderClass = await ModuleLoaderPromise;
+  await ChannelStatePromise;
   const isMobileClient = shouldTreatAsMobileClient();
   const ModuleLoaderInstance = new ModuleLoaderClass(
     ModulePaths.map((moduleConfig) =>
