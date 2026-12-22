@@ -3250,6 +3250,16 @@ img.channel-emote[title$=":tankbuster:"] {
     z-index: 1;
 }
 
+img.channel-emote[title$=":nenecar:"] {
+    bottom: -77px;
+    right: 113px;
+    max-width: 120px;
+    max-height: 165px;
+    margin-bottom: 70px;
+    margin-top: -40px;
+    z-index: 1;
+}
+
 /* might add 'top:5px;' later to do a bottom offset */
 /* End of Emote Animations */
 
