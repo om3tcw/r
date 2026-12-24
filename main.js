@@ -72,7 +72,7 @@ const ModulePaths = [
   { NNDChatModule: `chat_modules/nndChatModule.js`, isActive: 1, rank: -1 },
   { TweetEmbed: `chat_modules/tweetEmbed.js` },
   { VideoTitlePreview: `chat_modules/videoTitlePreview.js` },
-  { NinoMode: `fes_fun/ninoMode.js`, isActive: 0 },
+  { NinoMode: `fes_fun/ninoMode.js`},
   { RratButton: `ui_modules/rratButton.js` },
   { EmoteTagStore: `ui_modules/emoteTagStore.js` },
   { EmoteTagSearchUI: `ui_modules/emoteTagSearchUI.js` },
@@ -84,7 +84,7 @@ const ModulePaths = [
 //candidate to move to util.js
 //change ?ver=n to automatically push changes.
 function makeLiveCDNLink(fileName) {
-  return CURRENT_CDN + "/" + fileName + "?ver=1-26-38";
+  return CURRENT_CDN + "/" + fileName + "?ver=1-26-39";
 }
 
 //candidate to move to util.js
