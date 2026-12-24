@@ -4581,4 +4581,26 @@ form input#chatline {
   background-image: url("https://mikobotecdn.win/other/blphat.png");
 }
 
-
+/* === SANTA HATS FOR EVERYONE: delete this block after Christmas === */
+[class^="chat-msg-"]:not(
+  [class*="$server"],
+  [class~="chat-msg-McFin" i],
+  [class~="chat-msg-Shifumi" i],
+  [class~="chat-msg-Shifumi_" i],
+  [class~="chat-msg-keibu" i],
+  [class~="chat-msg-keibuhi" i],
+  [class~="chat-msg-Enemy" i],
+  [class~="chat-msg-EnemyUaV" i],
+  [class~="chat-msg-Dago552" i],
+  [class~="chat-msg-Tako225" i],
+  [class~="chat-msg-Egao" i],
+  [class~="chat-msg-undah_skor" i],
+  [class~="chat-msg-MrMcEggmanJones" i],
+  [class~="chat-msg-Pepper" i],
+  [class~="chat-msg-CEOofBandaids" i],
+  [class~="chat-msg-jafafafy" i]
+) .timestamp::before {
+  background-image: url("https://mikobotecdn.win/emotes/santahat.png");
+  transform: rotate(0deg);
+}
+/* === END SANTA HATS === */
