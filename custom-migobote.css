@@ -4581,7 +4581,7 @@ form input#chatline {
   background-image: url("https://mikobotecdn.win/other/blphat.png");
 }
 
-/* === SANTA HATS FOR EVERYONE: delete this block after Christmas === */
+/* === SANTA HATS FOR EVERYONE: delete this block after Christmas ===
 [class^="chat-msg-"]:not(
   [class*="$server"],
   [class~="chat-msg-McFin" i],
@@ -4603,4 +4603,4 @@ form input#chatline {
   background-image: url("https://mikobotecdn.win/emotes/santahat.png");
   transform: rotate(0deg);
 }
-/* === END SANTA HATS === */
+ === END SANTA HATS === */
