@@ -60,6 +60,7 @@ const ModulePaths = [
   { VolumeControl: `volumeControl.js` },
   { MessageModifications: `chat_modules/messageModifications.js` },
   { Plague: `fes_fun/Plague.js` },
+  { NewYears: `fes_fun/newYears.js` },
   { MikuMikuBeam: `fes_fun/mikuMikuBeam.js` },
   { UserWordReplacement: `fes_fun/userWordReplacement.js` },
   { MigoboteGold: `fes_fun/migobotegold.js` },
