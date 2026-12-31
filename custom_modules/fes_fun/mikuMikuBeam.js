@@ -96,7 +96,6 @@ function applyMikuMikuBeamCssVariables() {
 
 let isBeamMessageHandlerAttached = false;
 let isMikuMikuBeamEnabled = true;
-let beamSoundTemplate = null;
 let beamCooldownUntilMs = 0;
 const activeBeamAudios = new Set();
 const activeBeamShots = new Set();
@@ -366,39 +365,6 @@ function formatBeamCooldownRemaining(remainingMs) {
   return `${(roundedTenths / 10).toFixed(1)}s`;
 }
 
-function getOrCreateBeamSoundTemplate() {
-  if (!MIKU_MIKU_BEAM_SOUND_URL) {
-    return null;
-  }
-
-  if (beamSoundTemplate) {
-    return beamSoundTemplate;
-  }
-
-  try {
-    beamSoundTemplate = new Audio(MIKU_MIKU_BEAM_SOUND_URL);
-    beamSoundTemplate.preload = "auto";
-    return beamSoundTemplate;
-  } catch (error) {
-    console.error("[MikuMikuBeam] Audio setup failed:", error);
-    beamSoundTemplate = null;
-    return null;
-  }
-}
-
-function preloadMikuMikuBeamSound() {
-  const soundTemplate = getOrCreateBeamSoundTemplate();
-  if (!soundTemplate || typeof soundTemplate.load !== "function") {
-    return;
-  }
-
-  try {
-    soundTemplate.load();
-  } catch (error) {
-    console.error("[MikuMikuBeam] Audio preload failed:", error);
-  }
-}
-
 function trackActiveBeamAudio(audioElement) {
   if (!audioElement) {
     return;
@@ -435,16 +401,13 @@ function stopAllActiveBeamAudio() {
 }
 
 function playMikuMikuBeamSound() {
-  const soundTemplate = getOrCreateBeamSoundTemplate();
-  if (!soundTemplate) {
+  if (!MIKU_MIKU_BEAM_SOUND_URL) {
     return;
   }
 
   try {
-    const beamAudio =
-      typeof soundTemplate.cloneNode === "function"
-        ? soundTemplate.cloneNode()
-        : new Audio(MIKU_MIKU_BEAM_SOUND_URL);
+    // Created on use so the sound is not downloaded until a beam fires.
+    const beamAudio = new Audio(MIKU_MIKU_BEAM_SOUND_URL);
     if (typeof window.applyVolumeControl === "function") {
       window.applyVolumeControl(MIKU_MIKU_BEAM_VOLUME_CONTROL_ID, beamAudio);
     } else {
@@ -1053,7 +1016,6 @@ function toggleMikuMikuBeam(nextEnabled) {
 
   isMikuMikuBeamEnabled = desiredEnabled;
   if (isMikuMikuBeamEnabled) {
-    preloadMikuMikuBeamSound();
     return isMikuMikuBeamEnabled;
   }
 
@@ -1098,9 +1060,6 @@ window.mikuMikuBeam = mikuMikuBeamApi;
     setEnabled: toggleMikuMikuBeam,
     getState: getBeamState,
   });
-  if (isMikuMikuBeamEnabled) {
-    preloadMikuMikuBeamSound();
-  }
   await window.waitForFunc("MESSAGE_PROCESSOR");
   if (
     isBeamMessageHandlerAttached
