@@ -59,6 +59,7 @@ const ModulePaths = [
   { HoloPeek: `holopeek/holoPeek.js` },
   { VolumeControl: `volumeControl.js` },
   { MessageModifications: `chat_modules/messageModifications.js` },
+  { Plague: `fes_fun/Plague.js` },
   { MikuMikuBeam: `fes_fun/mikuMikuBeam.js` },
   { UserWordReplacement: `fes_fun/userWordReplacement.js` },
   { MigoboteGold: `fes_fun/migobotegold.js` },
