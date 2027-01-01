@@ -60,7 +60,7 @@ const ModulePaths = [
   { VolumeControl: `volumeControl.js` },
   { MessageModifications: `chat_modules/messageModifications.js` },
   { Plague: `fes_fun/Plague.js` },
-  { NewYears: `fes_fun/newYears.js` },
+  { NewYears: `fes_fun/newYears.js`, isActive: 0},
   { MikuMikuBeam: `fes_fun/mikuMikuBeam.js` },
   { UserWordReplacement: `fes_fun/userWordReplacement.js` },
   { MigoboteGold: `fes_fun/migobotegold.js` },
@@ -86,7 +86,7 @@ const ModulePaths = [
 //candidate to move to util.js
 //change ?ver=n to automatically push changes.
 function makeLiveCDNLink(fileName) {
-  return CURRENT_CDN + "/" + fileName + "?ver=1-27-42";
+  return CURRENT_CDN + "/" + fileName + "?ver=1-27-43";
 }
 
 //candidate to move to util.js
